@@ -45,7 +45,7 @@ Le mode se choisit au menu avant JOUER. Classique est le choix initial afin de p
 - Nyx — Voile lunaire : pendant 20 pas après une fleur, les papillons avancent deux fois moins souvent.
 - Astre — Étoile gardienne : une collision mortelle absorbée par partie, suivie de 8 pas de protection. La protection ne se renouvelle pas à un nouveau niveau ou à la reprise d'une pause.
 
-Le record historique reste dans `lumi-best` (Classique). Aventure utilise `lumi-best-adventure-v1`, et le choix du mode `lumi-mode-v1`. Les Éclats, achats et défis continuent d'utiliser `lumi-progress-v1`, sans changement des récompenses. Les timers des bonus sont suspendus avec la simulation, notamment en portrait mobile. Voir [COMPANION-POWERS.md](COMPANION-POWERS.md).
+Le record historique reste dans `lumi-best` (Classique). Aventure utilise `lumi-best-adventure-v1`, et le choix du mode `lumi-mode-v1`. Les Éclats, achats et défis continuent d'utiliser `lumi-progress-v1`. Le bonus Aventure est réservé à la première réussite de chaque niveau. Les timers des bonus sont suspendus avec la simulation, notamment en portrait mobile. Voir [COMPANION-POWERS.md](COMPANION-POWERS.md).
 
 ## Commandes
 
@@ -87,9 +87,9 @@ Avec Node.js : `node --test tests/*.cjs`. Aucun paquet à installer. Héberger a
 
 Les clairières 1–5 sont émeraude, 6–10 lunaires, 11–15 violettes et 16–20 dorées. Ce cycle visuel revient tous les vingt niveaux, sans changer les labyrinthes, ennemis, difficultés, récompenses ou règles de progression. Chaque forêt possède sa palette, ses petits décors et une séquence sonore synthétisée discrète. Le son reste désactivé par défaut et les ambiances s'arrêtent en pause ou en portrait.
 
-La carte des clairières conserve les étapes atteintes séparément en Classique et en Aventure dans `lumi-journey-v1`. Elle constitue un carnet, sans sélection libre de niveau : une nouvelle partie commence toujours au niveau 1. Les anciens scores ne permettent pas de reconstituer les niveaux auparavant terminés ; le carnet commence à enregistrer avec cette version.
+La carte garde les étapes des deux modes séparées. Classique recommence au niveau 1. Aventure reprend à la plus haute clairière atteinte, sans sélection libre ni réinitialisation des niveaux débloqués. Le carnet historique `lumi-journey-v1` sert à migrer les niveaux Aventure ; le checkpoint et les bonus déjà obtenus sont ensuite enregistrés avec le portefeuille dans `lumi-progress-v1`. Aucun niveau n’est déduit des scores.
 
-Une clairière terminée affiche le score gagné, les Éclats gagnés et les vies restantes. Le bonus de fin, de 25 à 125 Éclats selon le niveau, est inclus et attribué une seule fois. « Continuer » reprend le niveau suivant avec le même score, les mêmes vies et les pouvoirs restants du voyage.
+Une clairière terminée affiche le score gagné, les Éclats gagnés et les vies restantes. Le bonus de fin, de 25 à 125 Éclats selon le niveau, est inclus et attribué une seule fois. « Continuer » reprend le niveau suivant avec le même score et les pouvoirs restants du voyage. En Aventure, la réussite rend une vie sans dépasser cinq.
 
 « Confort tactile », au menu ou via ⚙ pendant une partie, propose un joystick de 76, 88 ou 104 px à gauche ou à droite. Ces préférences sont enregistrées indépendamment dans `lumi-touch-v1`. La taille se réduit si la hauteur est insuffisante. Le plateau conserve ses cases carrées et ses deux zones de commandes. Fermer les réglages laisse la partie en pause ; appuyer sur Reprendre pour continuer. Glissements et double appui restent disponibles.
 
@@ -101,6 +101,12 @@ Les particules sont limitées à 72, utilisent leur propre générateur détermi
 
 ## Équilibrage de la progression
 
-Les trois premiers niveaux gardent leur vitesse : 140, 135 et 130 ms par pas. Ensuite, le pas se réduit de 2,5 ms par niveau jusqu’à 80 ms au niveau 23. Les papillons passent progressivement de 0,5 déplacement par pas aux niveaux 1–3 à 1 au niveau 23 (+0,025 par niveau), sans le doublement brutal de l’ancien niveau 4. Un accumulateur conserve cette cadence fractionnaire, suspendu en pause et en portrait et remis à zéro à l’apparition du joueur. Les fleurs conservent leur cadence de trois pas, et le voile de Nyx la ralentit toujours de moitié.
+En Classique, les trois premiers niveaux gardent leur vitesse : 140, 135 et 130 ms par pas. Ensuite, le pas se réduit de 2,5 ms par niveau jusqu’à 80 ms au niveau 23. Les papillons passent progressivement de 0,5 déplacement par pas aux niveaux 1–3 à 1 au niveau 23 (+0,025 par niveau), sans le doublement brutal de l’ancien niveau 4. Un accumulateur conserve cette cadence fractionnaire, suspendu en pause et en portrait et remis à zéro à l’apparition du joueur. Les fleurs conservent leur cadence de trois pas, et le voile de Nyx la ralentit toujours de moitié.
 
-Le bonus de fin vaut `25 + 5 × (niveau − 1)`, plafonné à 125 Éclats. Il est identique dans les deux modes, versé une seule fois et affiché dans la carte et le bilan. Exemples : niveau 1, 25 ; 4, 40 ; 6, 50 ; 11, 75 ; 16, 100 ; 21 et suivants, 125. La collecte (10 lucioles = 1 Éclat), les prix, les défis et les sauvegardes existantes sont conservés.
+Le bonus de fin vaut `25 + 5 × (niveau − 1)`, plafonné à 125 Éclats. Son montant est identique dans les deux modes. Il est versé à chaque réussite en Classique et uniquement à la première réussite de chaque niveau en Aventure, puis affiché dans la carte et le bilan. Exemples : niveau 1, 25 ; 4, 40 ; 6, 50 ; 11, 75 ; 16, 100 ; 21 et suivants, 125. La collecte (10 lucioles = 1 Éclat), les prix, les défis et les sauvegardes existantes sont conservés.
+
+## Reprise et vies en Aventure
+
+Aventure démarre avec cinq vies et en rend une après chaque clairière (maximum cinq). Après une vie perdue, dix pas de simulation de protection évitent une nouvelle collision immédiate ; la pause et le portrait suspendent ce délai. Les niveaux 3 à 5 sont adoucis : pas de 135, 132,5 et 130 ms, avec un déplacement des papillons tous les deux pas en l’absence de fleur. L’accélération progressive reprend ensuite, avec un minimum de 80 ms et une cadence ennemie maximale d’un déplacement par pas. Classique conserve ses trois vies et sa courbe de difficulté.
+
+Après défaite, retour au menu ou fermeture du navigateur, Aventure reprend au début du niveau atteint : cinq vies, objets et ennemis réinitialisés, score de tentative à zéro. Le record et les Éclats déjà obtenus restent conservés. Le champ optionnel `adventure: {reached, cleared}` est ajouté à la sauvegarde version 1 existante. Le premier bonus et le déblocage du niveau suivant sont enregistrés dans la même écriture que le solde, sans migration des prix ni des compagnons. Les anciens niveaux Aventure du carnet sont repris comme déjà récompensés. Sans stockage disponible, la progression fonctionne pour la session et l’avertissement de sauvegarde existant s’affiche.
