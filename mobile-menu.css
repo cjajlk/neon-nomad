@@ -41,3 +41,21 @@ body.mobile-shell #mobile-menu-nav{position:fixed;z-index:20;bottom:0;left:0;rig
  body.mobile-shell #mobile-menu-nav{padding-top:3px;padding-bottom:calc(3px + env(safe-area-inset-bottom))}body.mobile-shell #mobile-menu-nav button{min-height:44px;flex-direction:row;justify-content:center;gap:7px}body.mobile-shell #mobile-menu-nav button>span{font-size:20px}
 }
 @media(max-width:360px){body.mobile-shell .menu-hero{grid-template-columns:minmax(0,1fr) 108px;padding:12px}body.mobile-shell .menu-copy h1{font-size:25px}body.mobile-shell .hero-character,body.mobile-shell .hero-character img{height:128px}}
+
+/* Profile access is exposed directly in the mobile menu header. */
+.profile-hub-mobile{display:none}
+body.mobile-shell[data-view="menu"] .header-right{min-width:0;gap:7px}
+body.mobile-shell[data-view="menu"] .profile-hub-mobile{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:44px;max-width:min(23vw,120px);min-height:44px;padding:4px 7px;text-decoration:none;color:#ddf0c9;font-size:12px;line-height:1.25}
+.profile-hub-mobile strong{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a8c9b9;font-size:10px;font-weight:600}
+@media(max-width:360px){body.mobile-shell[data-view="menu"] header{margin-inline:9px;gap:5px}}
+
+/* Aventure difficulty: existing forest palette and accessible touch targets. */
+.adventure-options{min-width:0}
+body.mobile-shell .adventure-options{grid-area:power}
+#adventure-difficulty[hidden]{display:none}
+#adventure-difficulty{max-width:380px;margin:9px 0 0}
+.difficulty-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.difficulty-choices button{min-width:0;min-height:44px;padding:4px 2px;border-radius:10px;border:1px solid #c9efaa55;background:#152b29;color:#d4e5cf;font:650 clamp(10px,2.7vw,13px) system-ui;cursor:pointer}
+.difficulty-choices button[aria-pressed=true]{color:#e7f7bc;background:#354f32;border-color:#d6ef9a}
+.difficulty-choices button:focus-visible{outline:2px solid #efffbc;outline-offset:2px}
+#difficulty-note{margin:4px 0 0;color:#b9d1bd;font:11px/1.35 system-ui}

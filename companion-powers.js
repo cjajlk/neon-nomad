@@ -1,10 +1,43 @@
 /* Run-scoped powers and separate local records. No changes to progression storage. */
 class LumiModeRecords {
- constructor(storage){this.storage=storage;this.choice='classic';this.records={classic:0,adventure:0};try{for(const mode of Object.keys(this.records)){const value=Number(storage.getItem(this.key(mode)));this.records[mode]=Number.isSafeInteger(value)&&value>=0?value:0}if(storage.getItem('lumi-mode-v1')==='adventure')this.choice='adventure'}catch{}}
- key(mode){return mode==='adventure'?'lumi-best-adventure-v1':'lumi-best'}
+ static difficulties=['easy','normal','hard'];
+ constructor(storage){
+  this.storage=storage;this.choice='classic';this.difficulty='normal';
+  this.records={classic:0,easy:0,normal:0,hard:0};
+  try{
+   const read=(key)=>{const value=Number(storage.getItem(key));return Number.isSafeInteger(value)&&value>=0?value:0};
+   this.records.classic=read(this.key('classic'));
+   for(const difficulty of LumiModeRecords.difficulties)this.records[difficulty]=read(this.key('adventure',difficulty));
+   if(storage.getItem('lumi-mode-v1')==='adventure')this.choice='adventure';
+   const difficulty=storage.getItem('lumi-difficulty-v1');
+   if(LumiModeRecords.difficulties.includes(difficulty))this.difficulty=difficulty;
+  }catch{}
+ }
+ key(mode,difficulty='normal'){
+  if(mode!=='adventure')return 'lumi-best';
+  if(difficulty==='easy'||difficulty==='hard')return 'lumi-best-adventure-'+difficulty+'-v1';
+  return 'lumi-best-adventure-v1';
+ }
  choose(mode){if(!['classic','adventure'].includes(mode))return false;this.choice=mode;try{this.storage.setItem('lumi-mode-v1',mode)}catch{}return true}
- best(mode=this.choice){return this.records[mode]||0}
- record(mode,score){if(!['classic','adventure'].includes(mode)||!Number.isSafeInteger(score)||score<0)return false;if(score<=this.records[mode])return false;this.records[mode]=score;try{this.storage.setItem(this.key(mode),String(score))}catch{}return true}
+ chooseDifficulty(difficulty){
+  if(!LumiModeRecords.difficulties.includes(difficulty))return false;
+  this.difficulty=difficulty;
+  try{this.storage.setItem('lumi-difficulty-v1',difficulty)}catch{}
+  return true;
+ }
+ best(mode=this.choice,difficulty=this.difficulty){
+  if(mode==='classic')return this.records.classic;
+  return mode==='adventure'&&LumiModeRecords.difficulties.includes(difficulty)?this.records[difficulty]:0;
+ }
+ record(mode,score,difficulty=this.difficulty){
+  if(!['classic','adventure'].includes(mode)||!Number.isSafeInteger(score)||score<0)return false;
+  if(mode==='adventure'&&!LumiModeRecords.difficulties.includes(difficulty))return false;
+  const slot=mode==='classic'?'classic':difficulty;
+  if(score<=this.records[slot])return false;
+  this.records[slot]=score;
+  try{this.storage.setItem(this.key(mode,difficulty),String(score))}catch{}
+  return true;
+ }
 }
 class LumiCompanionBonus {
  static descriptions={

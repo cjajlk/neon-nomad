@@ -3,7 +3,7 @@
   'use strict';
   window.getGameState = () => ({
     running: window.CJajlkAccount?.isIdentityReady?.() === true && typeof state !== 'undefined' && state === 'playing' && typeof currentView !== 'undefined' && currentView === 'game' && freeze === 0,
-    paused: document.hidden || !document.hasFocus() || !document.querySelector('#overlay')?.hidden
+    paused: document.hidden || !document.hasFocus() || !document.querySelector('#overlay')?.hidden || window.LumiMobileSession?.isBlocked?.() === true || !!document.querySelector('dialog[open]')
   });
   let previous = null;
   const suspend = () => { previous = null; try { window.CJEngine?.suspend?.(); } catch {} };
@@ -21,6 +21,7 @@
   });
   for (const event of ['blur', 'focus', 'pagehide', 'pageshow']) window.addEventListener(event, suspend);
   document.addEventListener('visibilitychange', suspend);
+  window.addEventListener('lumi-orientation-gate', suspend);
   const account = document.createElement('script');
   account.src = 'https://cjajlk.github.io/cjajlkGames-V2-test/core/cjAccount.js';
   account.dataset.universal = 'true';
