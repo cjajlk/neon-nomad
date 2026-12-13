@@ -1,5 +1,7 @@
 # Lumi — La forêt des lucioles
 
+[▶ Jouer à Lumi](https://cjajlk.github.io/neon-nomad/) · [CJAJLK Games](https://cjajlk.github.io/cjajlkGames-V2-test/v2/)
+
 Jeu arcade original de CJAJLK Games. Site statique : déposer le dossier sur un hébergement et ouvrir `index.html`, ou l'intégrer avec une iframe.
 
 ## Parcours
@@ -45,7 +47,7 @@ Le mode se choisit au menu avant JOUER. Classique est le choix initial afin de p
 - Nyx — Voile lunaire : pendant 20 pas après une fleur, les papillons avancent deux fois moins souvent.
 - Astre — Étoile gardienne : une collision mortelle absorbée par partie, suivie de 8 pas de protection. La protection ne se renouvelle pas à un nouveau niveau ou à la reprise d'une pause.
 
-Le record historique reste dans `lumi-best` (Classique). Aventure utilise `lumi-best-adventure-v1`, et le choix du mode `lumi-mode-v1`. Les Éclats, achats et défis continuent d'utiliser `lumi-progress-v1`. Le bonus Aventure est réservé à la première réussite de chaque niveau. Les timers des bonus sont suspendus avec la simulation, notamment en portrait mobile. Voir [COMPANION-POWERS.md](COMPANION-POWERS.md).
+Le record historique reste dans `lumi-best` (Classique). En Aventure, le record Normal conserve la clé historique `lumi-best-adventure-v1` ; Facile et Difficile ont chacun un record séparé. Le choix du mode reste enregistré dans `lumi-mode-v1`. Les Éclats, achats et défis continuent d'utiliser `lumi-progress-v1`. Le bonus Aventure est réservé à la première réussite de chaque niveau. Les timers des bonus sont suspendus avec la simulation, notamment en portrait mobile. Voir [COMPANION-POWERS.md](COMPANION-POWERS.md).
 
 ## Commandes
 
@@ -107,6 +109,12 @@ Le bonus de fin vaut `25 + 5 × (niveau − 1)`, plafonné à 125 Éclats. Son m
 
 ## Reprise et vies en Aventure
 
-Aventure démarre avec cinq vies et en rend une après chaque clairière (maximum cinq). Après une vie perdue, dix pas de simulation de protection évitent une nouvelle collision immédiate ; la pause et le portrait suspendent ce délai. Les niveaux 3 à 5 sont adoucis : pas de 135, 132,5 et 130 ms, avec un déplacement des papillons tous les deux pas en l’absence de fleur. L’accélération progressive reprend ensuite, avec un minimum de 80 ms et une cadence ennemie maximale d’un déplacement par pas. Classique conserve ses trois vies et sa courbe de difficulté.
+Dans le mode Aventure, choisissez **Facile**, **Normal** ou **Difficile** avant de jouer. Facile propose une montée en difficulté plus douce ; Normal propose la courbe de référence. Ces deux réglages donnent cinq vies. Difficile conserve le rythme de Normal avec seulement trois vies. Après une perte de vie, les dix pas de protection sont suspendus en pause ou en portrait. Classique conserve ses trois vies et ses règles historiques.
 
-Après défaite, retour au menu ou fermeture du navigateur, Aventure reprend au début du niveau atteint : cinq vies, objets et ennemis réinitialisés, score de tentative à zéro. Le record et les Éclats déjà obtenus restent conservés. Le champ optionnel `adventure: {reached, cleared}` est ajouté à la sauvegarde version 1 existante. Le premier bonus et le déblocage du niveau suivant sont enregistrés dans la même écriture que le solde, sans migration des prix ni des compagnons. Les anciens niveaux Aventure du carnet sont repris comme déjà récompensés. Sans stockage disponible, la progression fonctionne pour la session et l’avertissement de sauvegarde existant s’affiche.
+L’Aventure propose aussi trois rencontres aux niveaux 6, 11 et 16 : raccourci lunaire, embuscade annoncée et lucioles numérotées facultatives. La dernière luciole termine la clairière immédiatement ; les dernières lucioles sont mises en évidence si elles restent introuvables.
+
+Après défaite, retour au menu ou fermeture du navigateur, Aventure reprend au début du niveau atteint : vies rétablies selon la difficulté choisie, objets et ennemis réinitialisés, score de tentative à zéro. Le record et les Éclats déjà obtenus restent conservés. Le champ optionnel `adventure: {reached, cleared}` est ajouté à la sauvegarde version 1 existante. Le premier bonus et le déblocage du niveau suivant sont enregistrés dans la même écriture que le solde, sans migration des prix ni des compagnons. Les anciens niveaux Aventure du carnet sont repris comme déjà récompensés. Sans stockage disponible, la progression fonctionne pour la session et l’avertissement de sauvegarde existant s’affiche.
+
+## Profil CJAJLK Games
+
+Lumi reprend le pseudo du Hub et lui transmet le temps actif, consultable dans **Mes aventures**. Le temps ne compte pas en pause ou en portrait. Les Éclats de Lumi restent distincts des CJ du Hub.
