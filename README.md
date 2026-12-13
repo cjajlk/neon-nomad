@@ -61,7 +61,7 @@ La DualSense utilise ✕, ○ et Options dans ce mode. Les manettes Xbox, PlaySt
 
 La partie se met en pause à la déconnexion ou à la perte de focus. Un bouton maintenu lors d'une connexion ne lance pas automatiquement une action. Le tactile et le clavier restent utilisables.
 
-Le Hub V2-test ouvre actuellement Lumi dans un nouvel onglet : aucune modification de son lecteur n'est nécessaire. Pour une intégration future dans une iframe provenant d'une autre origine, déléguer la fonctionnalité avec `allow="gamepad"` et une politique compatible sur le site parent. L'accès doit être autorisé par le navigateur et se fait sur HTTPS (ou localhost pour le développement).
+Le Hub V2 ouvre Lumi dans le même onglet. « Retour au Hub » ramène au catalogue Jeux sans ouvrir de nouvel onglet. Pour une intégration future dans une iframe provenant d'une autre origine, déléguer la fonctionnalité avec `allow="gamepad"` et une politique compatible sur le site parent. L'accès doit être autorisé par le navigateur et se fait sur HTTPS (ou localhost pour le développement).
 
 Références : [Gamepad API](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API), [Permissions Policy gamepad](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/gamepad).
 
@@ -77,7 +77,7 @@ Tactile : glissements courts pour changer de direction et double appui proche en
 
 Le bouton ⛶ dans l'en-tête ou au-dessus de la partie active le plein écran sur une action explicite du joueur. Le bouton SORTIR ou Échap sur PC permet d'en sortir. Le labyrinthe conserve ses proportions et adapte sa taille à la hauteur et à la largeur disponibles. En portrait mobile, un écran illustré demande de tourner le téléphone et suspend la simulation sans annuler une pause manuelle. Le retour en paysage conserve la partie.
 
-Si le navigateur refuse ou ne propose pas l'API, le mode agrandi reste disponible avec un message explicatif. Les dialogs et réglages restent accessibles. Une iframe doit autoriser le plein écran (`allowfullscreen` / `allow="fullscreen"`) ; le Hub ouvre actuellement Lumi dans un nouvel onglet.
+Si le navigateur refuse ou ne propose pas l'API, le mode agrandi reste disponible avec un message explicatif. Les dialogs et réglages restent accessibles. Une iframe doit autoriser le plein écran (`allowfullscreen` / `allow="fullscreen"`).
 
 Référence : [Fullscreen API](https://developer.mozilla.org/en-US/docs/Web/API/Fullscreen_API). Vérification dans le navigateur sur PC et dimensions mobiles portrait/paysage ; test matériel Chrome Android à réaliser sur le téléphone.
 
